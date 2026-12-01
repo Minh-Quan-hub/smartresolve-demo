@@ -1,0 +1,55 @@
+flowchart TB
+    EMP["Employee or hiring manager"]
+    ANA["IT analyst"]
+    FORM["Streamlit: two-step ticket form"]
+    QUEUE["Streamlit: ticket queue and review"]
+    SQL["SQLite: tickets, reports, activity and escalation records"]
+
+    subgraph LG["LangGraph triage"]
+        IN["Intake"]
+        DU["Duplicate detection"]
+        KN["Knowledge retrieval"]
+        ES["Escalation routing"]
+        WO["Workflow results"]
+        IN -->|Routine incident| DU
+        %% After intake, urgent, unclear and review-only tickets skip duplicate and knowledge agents.
+        IN -->|Direct human review| ES
+        DU -->|Match candidates| KN
+        KN -->|Cited steps or evidence gap| ES
+        ES -->|Queue and review status| WO
+    end
+
+    AI["OpenAI: classification, embeddings and guidance"]
+    CH["ChromaDB: separate ticket and knowledge collections"]
+    KB["Knowledge base JSON"]
+
+    subgraph GITHUB["GitHub escalation"]
+        MCP["GitHub MCP integration"]
+        GH["GitHub Issues: demo repository"]
+        MCP <-->|Create or read issue| GH
+    end
+
+    EMP --> FORM
+    ANA --> QUEUE
+    FORM -->|Save ticket first| SQL
+    FORM -->|Run triage| IN
+    QUEUE <-->|Load reports and record work| SQL
+    LG -.->|Model API calls| AI
+    LG <-->|Vector search| CH
+    KB -.->|Index with OpenAI embeddings| CH
+    DU -->|Read eligible ticket history| SQL
+    WO -->|Save report and ticket status| SQL
+    %% Suspected-security tickets are excluded from GitHub escalation.
+    QUEUE -->|Approve creation or read a linked issue| MCP
+    MCP -->|Record attempt and confirmed link| SQL
+
+    classDef actor fill:#e9f3ff,stroke:#5083bd,color:#112d52
+    classDef ui fill:#dcecff,stroke:#326fae,color:#112d52
+    classDef agent fill:#f4f8ff,stroke:#6c99ce,color:#112d52
+    classDef store fill:#eaf7f5,stroke:#388479,color:#123d39
+    classDef external fill:#fff4e3,stroke:#a7702d,color:#503814
+    class EMP,ANA actor
+    class FORM,QUEUE ui
+    class IN,DU,KN,ES,WO agent
+    class KB,SQL,CH store
+    class AI,MCP,GH external
