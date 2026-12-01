@@ -36,12 +36,6 @@ Urgent or organization-wide routine incidents go directly to Service Desk review
 | OpenAI | Provides classification, text embeddings, and cited troubleshooting suggestions |
 | GitHub MCP | Creates approved issues and reads linked issue details |
 
-- [System design diagram](SmartResolve_System_Design_Updated.png) ([Mermaid source](SmartResolve_System_Design_Updated.mmd))
-- [Ticket workflow diagram](SmartResolve_Workflow_Updated.png) ([Mermaid source](SmartResolve_Workflow_Updated.mmd))
-- [Use case definition](SmartResolve_Use_Case_Definition_Updated.docx)
-
-Place these files alongside `README.md` so the links work on GitHub.
-
 ## Run locally on a Mac
 
 ### 1. Open the project in VS Code
