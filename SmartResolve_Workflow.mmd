@@ -1,50 +1,76 @@
 sequenceDiagram
     autonumber
-    actor U as Requester or reviewer
+    actor U as Requester or IT analyst
     participant UI as Streamlit
     participant LG as LangGraph
     participant DB as SQLite
     participant GH as GitHub via MCP
 
-    U->>UI: Submit an IT support ticket
-    UI->>DB: Save ticket and assign local status New
-    UI->>LG: Run the ticket workflow
-    LG->>LG: Intake classifies the request with OpenAI
+    Note over U,DB: Ticket submission and triage
+    U->>UI: Requester fills in issue details
+    UI-->>U: Validate details and show impact and urgency
+    U->>UI: Requester sets impact and urgency, then submits
+    UI->>DB: Save ticket with status New
+    break Ticket save fails
+        DB-->>UI: Report save error
+        UI-->>U: Show error and stop before triage
+    end
+    DB-->>UI: Confirm ticket saved
+    UI->>LG: Run triage for the saved ticket
 
-    alt Urgent, unclear or intake failed
-        LG->>LG: Skip duplicate and knowledge checks
-        LG->>LG: Route to Service Desk for review
-    else Normal and clear
-        LG->>LG: Search earlier tickets for possible duplicates
-        LG->>LG: Retrieve articles and generate cited suggestions
-        LG->>LG: Recommend a queue and decide if review is needed
+    alt Workflow completes
+        LG->>LG: Intake classifies or applies a selected-service rule
+        alt Routine incident
+            LG->>DB: Read eligible earlier tickets for the same service
+            LG->>LG: Find possible duplicates and related tickets in ChromaDB
+            LG->>LG: Retrieve knowledge articles and validate citations for suggested steps
+        else Urgent, unclear, intake failure or review-only
+            LG->>LG: Skip duplicate detection and knowledge retrieval
+            Note over UI,LG: Onboarding gets a checklist and missing fields. Security and software requests use dedicated queues.
+        end
+        LG->>LG: Select queue, priority and review reasons
+        LG->>DB: Save report, activity and status
+        LG-->>UI: Return Suggestions ready or Awaiting review
+    else Workflow interrupted after save
+        UI->>DB: Try to queue the saved ticket for manual review
+        UI-->>U: Show interruption notice with saved ticket ID
+    end
+    UI-->>U: Show ticket receipt and View in ticket queue
+
+    Note over U,DB: Local analyst review
+    opt Requester still needs help after reading suggestions
+        U->>UI: Select Request IT review
+        UI->>DB: Set Awaiting review and record the request
+    end
+    opt Analyst starts local review
+        U->>UI: Open the ticket and select Start review
+        UI->>DB: Set In progress and log the action
     end
 
-    LG->>DB: Save combined report and update local status
-    LG-->>UI: Return classification, guidance and routing
-    UI-->>U: Show saved results in the ticket queue
-
-    opt Review required and reviewer chooses to escalate
-        U->>UI: Open and review the GitHub issue draft
-        alt Reviewer approves publication
-            U->>UI: Approve and create GitHub issue
-            UI->>DB: Reserve one creation attempt for this ticket
-            UI->>GH: Call issue_write with method create
-            alt GitHub returns a confirmed issue link
-                GH-->>UI: Return issue link
-                UI->>DB: Save the link and creation status
-                UI-->>U: Show Open GitHub issue
-                opt Reviewer requests latest details
-                    U->>UI: Click Read latest GitHub details
-                    UI->>GH: Call issue_read with method get
-                    GH-->>UI: Return current issue state and details
-                    UI-->>U: Display issue details
-                end
-            else Creation cannot be confirmed
-                UI->>DB: Record uncertain status
-                UI-->>U: Block repeat creation and ask reviewer to check GitHub
+    Note over U,GH: Optional GitHub escalation for eligible tickets
+    opt Analyst chooses to create an issue
+        Note over UI,GH: Suspected-security tickets are excluded from GitHub escalation
+        UI-->>U: Show the proposed issue title, body and destination
+        U->>UI: Analyst approves the current draft
+        UI->>DB: Reserve one creation attempt and mark it pending
+        UI->>GH: Create issue via MCP
+        alt GitHub returns a verified issue link
+            GH-->>UI: Return issue link
+            UI->>DB: Record creation and verified link
+            UI-->>U: Show Open GitHub issue
+            opt Analyst requests current issue details
+                U->>UI: Select Read latest GitHub details
+                UI->>GH: Read linked issue via MCP
+                GH-->>UI: Return current issue details
+                UI-->>U: Show issue details
             end
-        else Reviewer leaves draft unapproved
-            UI-->>U: Keep the ticket in local review
+        else Creation cannot be confirmed
+            UI->>DB: Mark the creation attempt uncertain
+            UI-->>U: Block another attempt and ask analyst to reconcile in GitHub
         end
+    end
+
+    opt Analyst completes local review
+        U->>UI: Save a note or mark the ticket resolved
+        UI->>DB: Save analyst note, status and activity
     end
