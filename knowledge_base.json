@@ -1,0 +1,50 @@
+[
+  {
+    "id": "KB-ACC-001",
+    "title": "Locked account and password problems",
+    "content": "For an account locked after failed login attempts, stop repeated sign-in attempts. Confirm that you are using the correct work username and sign-in page. Use the organization's approved self-service password recovery option if available. Never share passwords, MFA codes, or recovery codes. If recovery is unavailable or the account remains locked, contact the Service Desk. Account unlocking and identity verification must be handled through approved support procedures.",
+    "category": "account_access"
+  },
+  {
+    "id": "KB-VPN-001",
+    "title": "VPN connection and disconnection problems",
+    "content": "For a VPN that fails to connect or disconnects after login, first check whether ordinary websites load without the VPN. Save your work, disconnect the VPN, close the VPN application, and reopen it before reconnecting. Record the exact error message and when the disconnection occurs. If the problem continues after restarting the application or laptop, send the error details and attempted steps to the Service Desk. Do not disable security software or change managed network settings.",
+    "category": "vpn_connectivity"
+  },
+  {
+    "id": "KB-APP-001",
+    "title": "Application crashes during startup",
+    "content": "For an application that closes or crashes when opening, record the application name and any error message. Save work in other applications, close the affected application completely, and try opening it again. If the issue continues, save your work and restart the computer once, unless already attempted. Report whether the crash began after an update. If the application still fails, contact the Service Desk with the application name, error details, and attempted steps. Do not uninstall managed software without approval.",
+    "category": "software_startup"
+  },
+  {
+    "id": "KB-WIFI-001",
+    "title": "Managed Wi-Fi connection problems",
+    "content": "Confirm the expected work Wi-Fi name through approved IT documentation. Check whether other devices in the same area are affected. If permitted by local policy, disconnect and reconnect to the approved network and note any error. Report the location and start time if the problem persists. Never bypass certificate warnings or disable security controls.",
+    "category": "wifi_connectivity"
+  },
+  {
+    "id": "KB-MAIL-001",
+    "title": "Work email and calendar synchronization",
+    "content": "If sign-in succeeds but mail or calendars are delayed, check whether the same issue appears in the organization's approved web client. Confirm which mailbox or calendar is affected without sharing message contents. Record the client, start time, and error. Contact IT if synchronization remains delayed or several users are affected. Do not delete or reconfigure a managed profile without IT approval.",
+    "category": "email_calendar"
+  },
+  {
+    "id": "KB-PRINT-001",
+    "title": "Printer or scanner errors",
+    "content": "Confirm the selected printer or scanner and read its display message. If printing is stalled, check whether the correct queue is paused or has a visible error. Do not resend a sensitive document repeatedly. For a reported jam, follow posted device instructions if authorized and stop if there is resistance or visible damage. Report the printer location and error to IT if unresolved.",
+    "category": "printer_scanner"
+  },
+  {
+    "id": "KB-HW-001",
+    "title": "External monitors, docks, and other peripherals",
+    "content": "If there is no visible damage, confirm that the peripheral is powered on and its external cable is attached. For a monitor, check the selected input and note whether the issue occurs on another approved port or dock. If equipment appears damaged, unusually hot, or smells of burning, stop using it and contact IT through the approved channel. Do not open or repair managed hardware yourself.",
+    "category": "hardware_peripherals"
+  },
+  {
+    "id": "KB-GENERAL-001",
+    "title": "Record the details of a support issue",
+    "category": "general",
+    "content": "If the issue continues, record the affected work service, the start time, the exact error code if visible, and the steps you already attempted. Include the number of users affected if known. Omit passwords, authentication codes, confidential contents, and personal information. Use the organization's approved support channel."
+  }
+]
