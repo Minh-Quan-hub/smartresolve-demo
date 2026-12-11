@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+chroma_data/
+.pytest_cache/
+.streamlit/secrets.toml
+evaluation_stage/
+evaluation_stage7/
