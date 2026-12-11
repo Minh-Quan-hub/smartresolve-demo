@@ -1,0 +1,14 @@
+[server]
+address = "127.0.0.1"
+
+[theme]
+base = "light"
+primaryColor = "#084EBE"
+backgroundColor = "#EDF5FF"
+secondaryBackgroundColor = "#F5F9FF"
+textColor = "#0E233E"
+font = "sans serif"
+borderColor = "#ADC6E7"
+baseRadius = "large"
+buttonRadius = "full"
+showWidgetBorder = true
